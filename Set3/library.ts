@@ -1,7 +1,4 @@
 
-// ==========================================
-// 1. TYPES AND INTERFACES
-// ==========================================
 
 interface Member {
     id: string;
@@ -29,25 +26,14 @@ interface IssuedBook {
 type Book = AvailableBook | IssuedBook;
 
 
-// ==========================================
-// 2. RESULT TYPE FOR ERROR HANDLING
-// ==========================================
-
 type Result<T> =
     | { success: true; data: T }
     | { success: false; error: string };
 
 
-// ==========================================
-// 3. LIBRARY STORAGE
-// ==========================================
 
 const books: Book[] = [];
 
-
-// ==========================================
-// 4. TYPE GUARDS FOR JSON VALIDATION
-// ==========================================
 
 function isMember(value: unknown): value is Member {
     if (typeof value !== "object" || value === null) {
@@ -89,9 +75,6 @@ function isBook(value: unknown): value is Book {
 }
 
 
-// ==========================================
-// 5. ADD BOOK
-// ==========================================
 
 function addBook(book: Book): Result<Book> {
 
@@ -114,10 +97,6 @@ function addBook(book: Book): Result<Book> {
     };
 }
 
-
-// ==========================================
-// 6. ISSUE BOOK
-// ==========================================
 
 function issueBook(
     id: string,
@@ -167,10 +146,6 @@ function issueBook(
     };
 }
 
-
-// ==========================================
-// 7. RETURN BOOK
-// ==========================================
 
 function returnBook(id: string): Result<AvailableBook> {
 
@@ -231,11 +206,6 @@ function searchByTitle(title: string): Book[] {
     );
 }
 
-
-// ==========================================
-// 9. LOAD BOOKS FROM JSON
-// ==========================================
-
 const jsonData = `
 [
     {
@@ -294,10 +264,6 @@ if (Array.isArray(parsedData)) {
     }
 }
 
-
-// ==========================================
-// 10. DEMONSTRATE EVERY FUNCTION
-// ==========================================
 
 console.log("\n===== LIBRARY DEMO =====");
 
